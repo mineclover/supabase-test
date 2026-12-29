@@ -11,7 +11,8 @@ export function LogoutButton() {
     const supabase = createClient();
     await supabase.auth.signOut();
     router.push("/auth/login");
+    router.refresh(); // 페이지 새로고침으로 인증 상태 업데이트
   };
 
-  return <Button onClick={logout}>Logout</Button>;
+  return <Button onClick={logout}>로그아웃</Button>;
 }
